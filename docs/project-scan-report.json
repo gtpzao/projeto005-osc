@@ -1,0 +1,122 @@
+{
+  "project_name": "OSC",
+  "mode": "initial_scan",
+  "scan_level": "deep",
+  "current_step": "completed",
+  "completed_steps": [
+    {
+      "step": "step_3",
+      "status": "completed",
+      "timestamp": "2026-07-10T15:30:00-03:00",
+      "summary": "Initial brownfield scan started because no prior project brownfield documentation existed in docs"
+    },
+    {
+      "step": "step_4",
+      "status": "completed",
+      "timestamp": "2026-07-10T15:30:00-03:00",
+      "summary": "Repository classified as a multi-part TypeScript monorepo with server, ui, cli, packages, and starter-companies"
+    },
+    {
+      "step": "step_8",
+      "status": "completed",
+      "timestamp": "2026-07-10T15:30:00-03:00",
+      "summary": "Architecture and runtime constraints documented, including plugin-sdk build dependency and database mode behavior"
+    },
+    {
+      "step": "step_11",
+      "status": "completed",
+      "timestamp": "2026-07-10T15:30:00-03:00",
+      "summary": "Generated brownfield documentation set and validated local runtime"
+    },
+    {
+      "step": "step_12",
+      "status": "completed",
+      "timestamp": "2026-07-10T15:30:00-03:00",
+      "summary": "Workflow complete"
+    }
+  ],
+  "project_classification": {
+    "repository_type": "multi-part-monorepo",
+    "architecture_type": "paperclip-control-plane-fork",
+    "primary_languages": [
+      "TypeScript",
+      "Markdown"
+    ],
+    "project_types": [
+      "control-plane-server",
+      "react-ui",
+      "operator-cli",
+      "workspace-packages",
+      "starter-company-content"
+    ]
+  },
+  "project_parts": [
+    {
+      "part_id": "server",
+      "part_name": "Server",
+      "root_path": "server",
+      "project_type": "api-control-plane",
+      "entry_point": "server/src/index.ts"
+    },
+    {
+      "part_id": "ui",
+      "part_name": "UI",
+      "root_path": "ui",
+      "project_type": "react-spa",
+      "entry_point": "ui/src/main.tsx"
+    },
+    {
+      "part_id": "cli",
+      "part_name": "CLI",
+      "root_path": "cli",
+      "project_type": "operator-cli",
+      "entry_point": "cli/src/index.ts"
+    },
+    {
+      "part_id": "packages",
+      "part_name": "Workspace Packages",
+      "root_path": "packages",
+      "project_type": "internal-libraries",
+      "entry_point": "multiple"
+    },
+    {
+      "part_id": "starter-companies",
+      "part_name": "Starter Companies",
+      "root_path": "starter-companies",
+      "project_type": "bootstrap-content",
+      "entry_point": "starter-companies/*/.paperclip.yaml"
+    }
+  ],
+  "generated_files": [
+    "docs/index.md",
+    "docs/project-overview.md",
+    "docs/source-tree-analysis.md",
+    "docs/architecture-server.md",
+    "docs/architecture-ui.md",
+    "docs/integration-architecture.md",
+    "docs/development-guide.md",
+    "docs/project-parts.json"
+  ],
+  "verification_summary": {
+    "install": "corepack pnpm install completed successfully in temporary C: workdir",
+    "build_deps": "@paperclipai/plugin-sdk build completed successfully",
+    "runtime": "OSC local runtime booted successfully via scripts/dev-runner.ts against Docker PostgreSQL",
+    "http_checks": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/api/health",
+        "status": 200
+      }
+    ]
+  },
+  "open_risks": [
+    "Root pnpm dev wrapper failed to resolve tsx on this Windows environment",
+    "Embedded PostgreSQL failed in an administrative session",
+    "Global shell DATABASE_URL can override expected local runtime mode",
+    "Fake token fixtures in tests may need review before public push if GitHub secret heuristics flag them"
+  ],
+  "last_updated": "2026-07-10T15:30:00-03:00"
+}

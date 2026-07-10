@@ -49,6 +49,9 @@ diagnostics/
 .paperclip-test/
 /.idea/
 /.agents/
+_bmad-output/
+_bmad/config.user.toml
+_bmad/custom/config.user.toml
 logs/
 
 # Doc maintenance cursor

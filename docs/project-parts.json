@@ -1,0 +1,76 @@
+{
+  "projectName": "OSC",
+  "repositoryType": "multi-part-monorepo",
+  "primaryLanguage": "TypeScript",
+  "architectureType": "paperclip-control-plane-fork",
+  "parts": [
+    {
+      "id": "server",
+      "name": "Server",
+      "rootPath": "server",
+      "entryPoint": "server/src/index.ts",
+      "type": "api-control-plane",
+      "primaryTech": [
+        "TypeScript",
+        "Express",
+        "Drizzle ORM",
+        "Better Auth",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "UI",
+      "rootPath": "ui",
+      "entryPoint": "ui/src/main.tsx",
+      "type": "react-spa",
+      "primaryTech": [
+        "React 19",
+        "Vite 6",
+        "React Router 7",
+        "TanStack Query",
+        "Tailwind CSS 4"
+      ]
+    },
+    {
+      "id": "cli",
+      "name": "CLI",
+      "rootPath": "cli",
+      "entryPoint": "cli/src/index.ts",
+      "type": "operator-cli",
+      "primaryTech": [
+        "TypeScript",
+        "Commander",
+        "tsx",
+        "esbuild"
+      ]
+    },
+    {
+      "id": "packages",
+      "name": "Workspace Packages",
+      "rootPath": "packages",
+      "entryPoint": "multiple",
+      "type": "internal-libraries-and-plugins",
+      "primaryTech": [
+        "TypeScript workspace packages",
+        "adapters",
+        "plugin SDK",
+        "shared libraries",
+        "DB package"
+      ]
+    },
+    {
+      "id": "starter-companies",
+      "name": "Starter Companies",
+      "rootPath": "starter-companies",
+      "entryPoint": "starter-companies/*/.paperclip.yaml",
+      "type": "bootstrap-content",
+      "primaryTech": [
+        "Markdown",
+        "BMAD skills",
+        "agent definitions",
+        "starter manifests"
+      ]
+    }
+  ]
+}
